@@ -1,0 +1,48 @@
+/**
+ * Anime.js - animation - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - core - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - easings - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - svg - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - timeline - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - timer - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */
+
+/**
+ * Anime.js - utils - ESM
+ * @version v4.2.2
+ * @license MIT
+ * @copyright 2025 - Julian Garnier
+ */

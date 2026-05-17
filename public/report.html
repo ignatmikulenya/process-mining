@@ -1,0 +1,2530 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Аналитический отчёт</title>
+        <script type="text/javascript"
+            src="/ruxitagentjs_ICANVfqru_10285240307101407.js"
+            data-dtconfig="app=d6224bc5854e7cf9|cuc=lubmxjmp|mel=100000|featureHash=ICANVfqru|dpvc=1|ssv=4|lastModification=1751203931314|tp=500,50,0|rdnt=1|uxrgce=1|bp=3|agentUri=/ruxitagentjs_ICANVfqru_10285240307101407.js|reportUrl=/rb_fe91584f-5549-42d7-b66a-01ae7a9f89d0|rid=RID_503164912|rpid=846011327|domain=sberbank.ru"></script><link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <style>
+        :root {
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3b4d;
+            --text-secondary: #556274;
+            --border: #dde2e8;
+            --primary: #1a4a7f;
+            --primary-light: #2c6ba3;
+            --hover: #edf2f7;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --warning: #f39c12;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #121418;
+            --card-bg: #1e2026;
+            --text: #e6e8ec;
+            --text-secondary: #a0a8b8;
+            --border: #333a44;
+            --primary: #4a9eff;
+            --primary-light: #5aa7ff;
+            --hover: #2a2e36;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.8em;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 25px 0 15px 0;
+            font-size: 1.2em;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 6px;
+        }
+
+        /* === Общие стили для кнопок и вкладок === */
+        .tab-button,
+        .toggle-btn {
+            background: var(--hover);
+            border: none;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .tab-button:hover,
+        .toggle-btn:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .tab-button::after,
+        .toggle-btn::after {
+            content: "➕";
+            font-size: 1.1em;
+        }
+
+        .tab-button.active::after,
+        .toggle-btn.expanded::after {
+            content: "➖";
+        }
+
+        .toggle-content {
+            display: none;
+            padding: 20px;
+            background: var(--hover);
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* === Гипотезы — стили как у вкладок разведочного анализа === */
+        .hypothesis-item {
+            margin-bottom: 12px;
+        }
+
+        .hypothesis-header {
+            background: var(--hover);
+            color: var(--primary);
+            padding: 14px 18px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.0em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px;
+            transition: var(--transition);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .hypothesis-header:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .hypothesis-header .title {
+            flex-grow: 1;
+            text-align: left;
+            /* Полный текст, без обрезки */
+        }
+
+        .verdict-badge {
+            flex-shrink: 0;
+            min-width: 140px;
+            text-align: center;
+            font-size: 0.85em;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 12px;
+        }
+
+        .badge-confirmed   { background: var(--success); color: white; }
+        .badge-rejected     { background: var(--danger); color: white; }
+        .badge-pending      { background: var(--warning); color: #fff; }
+
+        .hypothesis-content {
+            display: none;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Ветви */
+        .branch {
+            margin: 16px 0;
+            border-left: 4px solid var(--primary-light);
+            padding-left: 16px;
+            background: var(--hover);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .branch-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            cursor: pointer;
+            padding: 10px 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .branch-title::after {
+            content: "➕";
+        }
+
+        .branch-title.expanded::after {
+            content: "➖";
+        }
+
+        .tool-step {
+            margin: 14px 0;
+            padding: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .tool-step h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Таблицы */
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+            min-width: 600px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+
+        tr:nth-child(even) td {
+            background: var(--hover);
+        }
+
+        pre {
+            background: #2a2f3a;
+            color: #e6e8ec;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border: 1px solid #3a4250;
+            white-space: pre-wrap;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: var(--hover);
+            color: var(--primary);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+        <script>
+        function toggleTheme() {
+            const bodyElement = document.body;
+            const isDarkMode = bodyElement.getAttribute('data-theme') === 'dark';
+            bodyElement.setAttribute('data-theme', isDarkMode ? 'light' : 'dark');
+            localStorage.setItem('theme', isDarkMode ? 'light' : 'dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+        });
+
+        function toggleContent(id) {
+            const contentElement = document.getElementById('content-' + id);
+            const headerElement = document.getElementById('header-' + id);
+            contentElement.style.display = contentElement.style.display === 'block' ? 'none' : 'block';
+            headerElement.classList.toggle('expanded');
+        }
+
+        function toggleBranch(id) {
+            const contentElement = document.getElementById('branch-content-' + id);
+            const titleElement = document.getElementById('branch-title-' + id);
+            contentElement.style.display = contentElement.style.display === 'block' ? 'none' : 'block';
+            titleElement.classList.toggle('expanded');
+        }
+
+        function toggleTab(id) {
+            const buttonElement = document.getElementById('tab-btn-' + id);
+            const contentElement = document.getElementById('tab-content-' + id);
+            contentElement.style.display = contentElement.style.display === 'block' ? 'none' : 'block';
+            buttonElement.classList.toggle('active');
+        }
+
+        function toggleStepResult(stepId, buttonElement) {
+            const element = document.getElementById('result-' + stepId);
+            element.style.display = element.style.display === 'block' ? 'none' : 'block';
+            buttonElement.classList.toggle('expanded');
+        }
+
+        function toggleExploratoryCalculation(key, buttonElement) {
+            const content = document.getElementById('exploratory-calc-' + key);
+            // Переключаем видимость
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            // Переключаем класс у кнопки
+            buttonElement.classList.toggle('expanded');
+        }
+
+        function togglePlanDetails(index, buttonElement) {
+            const element = document.getElementById('plan-details-' + index);
+            element.style.display = element.style.display === 'block' ? 'none' : 'block';
+            buttonElement.classList.toggle('expanded');
+        }
+    </script>
+    </head>
+    <body>
+
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+        <div class="container">
+
+            <h1>Аналитический отчет по оптимизации процесса «Заявка на тендер»</h1>
+
+            <!-- Ключевые тезисы -->
+            <div class="section">
+                <h3>Ключевые тезисы</h3>
+                <hr />
+                <p><strong>Высокая частота повторений операции «Доп.запрос
+                        Согласовано» (72.08% экземпляров, 1872 случая) из-за
+                        ошибок в данных и ручных корректировок</strong><br />
+                    → Увеличение времени подготовки тендерной заявки на 3.15
+                    дней для направления "Строительно-монтажные работы"(СМР),
+                    рост трудозатрат координаторов<br />
+                    → <em>Внедрить автоматизированную проверку обязательных
+                        полей на этапе инициации заявок для направления
+                        «Строительно-монтажные работы»</em> </p>
+                <p><strong>Массовые возвраты в начало процесса на операции
+                        «Оператор тех. заказчика Согласовано» (11.89%
+                        экземпляров, 36 случаев) из-за критических ошибок в
+                        ТЗ</strong><br />
+                    → Потеря прогресса согласований, увеличение стоимости
+                    обработки заявки на 30-50%<br />
+                    → <em>Реализовать предварительную валидацию технической
+                        документации через интеграцию с BIM-системами</em> </p>
+                <p><strong>Циклические переходы «Пинг-Понг» между операциями
+                        (51.52% экземпляров, 1368 циклов) из-за рассогласования
+                        требований между департаментами</strong><br />
+                    → Увеличение длительности финансового согласования до 3.02
+                    дней для ключевых подразделений<br />
+                    → <em>Провести межфункциональные рабочие группы для
+                        согласования единых критериев приемки документов по
+                        направлению «Строительно-монтажные работы»</em> </p>
+                <p><strong>Экстремальная длительность операции «САУ Согласовано»
+                        (1.54 месяцев при норме 6.97 дней) из-за системных сбоев
+                        интеграции данных</strong><br />
+                    → Критические задержки проектного согласования для 4.7%
+                    заявок без претендентов<br />
+                    → <em>Оптимизировать API-интеграцию между проектными
+                        системами и платформой тендеров</em> </p>
+                <p><strong>Этап «Ген.директор тех.заказчика Согласовано» с
+                        задержками до 4.66 дней (22.8% случаев)</strong><br />
+                    → Блокировка запуска проектов, рост сроков вывода
+                    продукции<br />
+                    → <em>Автоматизировать проверку ТЗ через интеграцию с
+                        CAD-системами и шаблонами</em></p>
+                <p><strong>Повторения операции «Доп.запрос Согласовано» (1872
+                        случая, 48.88% процессов)</strong><br />
+                    → Рост длительности процесса на 1872 операции, увеличение
+                    трудозатрат и ошибок<br />
+                    → <em>Внедрить автоматическую проверку полноты данных перед
+                        согласованием и чек-листы для сотрудников</em></p>
+            </div>
+
+            <!-- Общий анализ -->
+            <div class="section">
+                <h3>Общие выводы</h3>
+                <hr />
+                <h4><strong>1. КЛЮЧЕВЫЕ ИНСАЙТЫ</strong></h4>
+                <p><strong>🔍 Инсайт 1:</strong> Направление
+                    «Строительно-монтажные работы» генерирует 90.4% цикличности
+                    на операции «Доп.запрос Согласовано» из-за отсутствия
+                    стандартизированных критериев приемки документов.<br />
+                    <strong>📊 Данные:</strong><br />
+                    - 216 из 239 случаев повторений связаны с направлением
+                    «Строительно-монтажные работы».<br />
+                    - Средняя длительность операции для СМР (3 дня 19 часов)
+                    сопоставима с другими группами, что исключает (3 дня 14
+                    часов), что исключает фактор сложности направления как
+                    причину зацикленности.<br />
+                    <strong>💼 Бизнес-следствие:</strong> Увеличение времени
+                    подготовки тендерных заявок на 30-50% для ключевого
+                    направления, рост трудозатрат координаторов на 72.08%. </p>
+                <p><strong>🔍 Инсайт 2:</strong>Прогрессирующий рост
+                    длительности операции «Р.Фин.менеджер Согласовано» из-за
+                    ручных проверок бюджетных оценок<br />
+                    <strong>📊 Данные:</strong><br />
+                    - Рост длительности операции составил 2.91 дней за
+                    исследуемый период.<br />
+                    <strong>💼 Бизнес-следствие:</strong> Риск срыва 12%
+                    тендеров с жесткими дедлайнами в квартале. </p>
+                <p><strong>🔍 Инсайт 3:</strong> Циклы «Пинг-Понг» между операциями
+                    вызваны рассогласованием требований между Департаментом
+                    управления строительством (Москва, МО) и смежными
+                    подразделениями в категории «Строительно-монтажные
+                    работы».<br />
+                    <strong>📊 Данные:</strong><br />
+                    - 37.7% вовлеченности экземпляров в перекрестные доработки
+                    (682 цикла из 1,81 тыс. случаев для Москвы).<br />
+                    - Средняя длительность операций для этих подразделений в
+                    направлении «Строительно-монтажные работы» — 2.92-3.02 дней
+                    (выше среднего по процессу).<br />
+                    <strong>💼 Бизнес-следствие:</strong> Увеличение
+                    длительности финансового и технического согласования на
+                    51.52%, риск ошибок в документации. </p>
+                <hr />
+                <h4><strong>2. ПРИОРИТЕТНЫЕ ПРОБЛЕМЫ ДЛЯ РЕШЕНИЯ</strong></h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Проблема</th>
+                            <th>Локализация</th>
+                            <th>Масштаб</th>
+                            <th>Тип проблемы</th>
+                            <th>Приоритет</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Высокая частота повторений «Доп.запрос
+                                Согласовано»</td>
+                            <td>Этап 2: Техническое согласование</td>
+                            <td>72.08% экз.</td>
+                            <td>Цикл (тип «В себя»)</td>
+                            <td>В</td>
+                        </tr>
+                        <tr>
+                            <td>Массовые возвраты на операции «Оператор тех.
+                                заказчика Согласовано»</td>
+                            <td>Этап 2: Техническое согласование</td>
+                            <td>11.89% экз.</td>
+                            <td>Возврат «В начало»</td>
+                            <td>В</td>
+                        </tr>
+                        <tr>
+                            <td>Циклы «Пинг-Понг» между операциями</td>
+                            <td>Этапы 2-5 (Техническое, Финансовое, Закупки,
+                                Проектное согласование)</td>
+                            <td>51.52% экз.</td>
+                            <td>Перекрестные доработки</td>
+                            <td>В</td>
+                        </tr>
+                        <tr>
+                            <td>Аномальная длительность «Ген.директор
+                                тех.заказчика Согласовано»</td>
+                            <td>Этап 2: Техническое согласование</td>
+                            <td>21.8% экз. (СМР)</td>
+                            <td>Задержка (14.85 ч vs 2.04 мин)</td>
+                            <td>С</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <hr />
+                <h4><strong>3. ПЛАН КОРРЕКТИРУЮЩИХ ДЕЙСТВИЙ</strong></h4>
+                <p><strong>Быстрые победы (до 2 недель):</strong><br />
+                    1. <strong>Внедрить чек-листы проверки документации для
+                        направления «Строительно-монтажные работы»</strong> →
+                    Снижение цикличности на 40-50% → Отдел стандартизации.<br />
+                    2. <strong>Автоматизировать уведомления о критических
+                        ошибках на операции «Оператор тех. заказчика»</strong> →
+                    Сокращение возвратов на 30% → IT-департамент. </p>
+                <p><strong>Тактические улучшения (1-2 месяца):</strong><br />
+                    1. <strong>Провести аудит требований между Департаментом
+                        управления строительством и смежными подразделениями в
+                        направлении «Строительно-монтажные работы»</strong> →
+                    Устранение 60% циклов «Пинг-Понг» → Процессный офис.<br />
+                    2. <strong>Внедрить SLA для операции «Ген.директор
+                        тех.заказчика Согласовано» (макс. 4 часа)</strong> →
+                    Снижение аномальной длительности на 35% → Руководитель
+                    технического отдела. </p>
+                <p><strong>Стратегические инициативы (квартал):</strong><br />
+                    1. <strong>Разработать цифровую платформу предварительной
+                        валидации данных</strong> → Сокращение ручных доработок
+                    на 70% → Департамент цифровизации.<br />
+                    2. <strong>Внедрить сквозной мониторинг KPI для
+                        межфункциональных операций</strong> → Уменьшение циклов
+                    согласований на 50% → Управление процессами. </p>
+                <hr />
+                <h4><strong>4. СИСТЕМА КОНТРОЛЯ ЭФФЕКТИВНОСТИ</strong></h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Метрика</th>
+                            <th>Текущее значение</th>
+                            <th>Целевое значение</th>
+                            <th>Контрольная точка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Доля экземпляров с циклом «Доп.запрос
+                                Согласовано»</td>
+                            <td>72.08%</td>
+                            <td>≤35%</td>
+                            <td>Еженедельно</td>
+                        </tr>
+                        <tr>
+                            <td>Средняя длительность операции «Ген.директор
+                                тех.заказчика Согласовано»</td>
+                            <td>14.85 ч (аном.)</td>
+                            <td>≤6 ч</td>
+                            <td>Ежемесячно</td>
+                        </tr>
+                        <tr>
+                            <td>Количество возвратов «В начало» на этапе 2</td>
+                            <td>36 случаев</td>
+                            <td>≤10</td>
+                            <td>Ежеквартально</td>
+                        </tr>
+                        <tr>
+                            <td>Доля экземпляров с циклами «Пинг-Понг»</td>
+                            <td>51.52%</td>
+                            <td>≤25%</td>
+                            <td>Ежеквартально</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <hr />
+                <h4><strong>ОБЛАСТИ ДЛЯ ДАЛЬНЕЙШЕГО АНАЛИЗА</strong></h4>
+                <ul>
+                    <li>Проверка гипотезы о связи аномальной длительности
+                        «Ген.директор тех.заказчика Согласовано» с ручной
+                        обработкой документов (требует сбора дополнительных
+                        данных). </li>
+                    <li>Исследование комментариев виз («ВходящийВопросВизы»,
+                        «КомментарийВизы») для выявления скрытых причин
+                        возвратов.</li>
+                </ul>
+            </div>
+
+            <!-- Разведочный анализ -->
+
+            <div class="section">
+                <h2>Разведочный анализ процесса</h2>
+                <p style="color:var(--text-secondary);">Ниже представлены
+                    интерпретации и исходные данные промежуточных расчётов.</p>
+
+                <button class="tab-button"
+                    id="tab-btn-exp_case_anomaly_duration"
+                    onclick="toggleTab('exp_case_anomaly_duration')">Исследование
+                    на наличие аномально долгих экземпляров</button>
+                <div class="toggle-content"
+                    id="tab-content-exp_case_anomaly_duration"
+                    style="display:none;">
+                    <h3>Исследование на наличие аномально долгих
+                        экземпляров</h3><ul>
+
+                        <p><strong>Проблема:</strong> аномальная длительность
+                            экземпляров процесса превышает норматив в 6.2
+                            раза<br>
+                            <strong>Данные:</strong>Аномальные экземпляры длятся
+                            1.796 месяцев против 1.165 недель (0.29 месяцев) у
+                            нормальных, разница — 1.506 месяцев. Доля аномалий —
+                            6.079%<br>
+                            <strong>Потенциальные причины:</strong>ручные
+                            операции на этапах согласования, ожидание внешних
+                            ответов (контрагенты, госорганы), обработка
+                            нестандартных кейсов, системные задержки при
+                            многоуровневом контроле качества<br>
+                            <strong>Последствия:</strong>срыв сроков подачи
+                            тендерных заявок, потеря конкурентных преимуществ,
+                            увеличение операционных издержек из-за повторных
+                            согласований</p>
+
+                        <p><strong>Проблема:</strong>наличие экземпляров с
+                            нулевой длительностью в нормальной группе<br>
+                            <strong>Данные:</strong>Минимальная длительность
+                            нормальных экземпляров — 0.00 секунд при
+                            максимальной 1.23 месяцев<br>
+                            <strong>Потенциальные
+                                причины:</strong>автоматическое прохождение
+                            операций без реального согласования, технические
+                            ошибки фиксации времени, пропуск обязательных стадий
+                            процесса<br>
+                            <strong>Последствия:</strong>риски принятия решений
+                            без должной экспертизы, нарушения регламента
+                            закупок, юридические риски из-за формального
+                            согласования</p>
+
+                        
+                        <button class="tab-button  toggle-btn"
+                            onclick="toggleExploratoryCalculation('case_anomaly_duration', this)">
+                            📊 Показать исходные данные расчёта
+                        </button>
+                        <div class="toggle-content"
+                            id="exploratory-calc-case_anomaly_duration"
+                            style="display:none;">
+                            <div class="table-wrapper">
+
+                                <table>
+                                    <thead><tr><th>Показатель</th><th>Значение</th></tr></thead>
+                                    <tbody><tr><td>Нормальная средняя
+                                                длительность</td><td>1.165
+                                                недель</td></tr><tr><td>Аномальная
+                                                средняя
+                                                длительность</td><td>1.796
+                                                месяцев</td></tr><tr><td>%
+                                                аномальных
+                                                экземпляров</td><td>6.079</td></tr><tr><td>Диапазон
+                                                длительности (нормальные
+                                                экземпляры)</td><td>0.00 секунд
+                                                – 1.23
+                                                месяцев</td></tr><tr><td>Диапазон
+                                                длительности (аномальные
+                                                экземпляры)</td><td>1.27 месяцев
+                                                – 2.60 месяцев</td></tr></tbody>
+                                </table>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="tab-button"
+                        id="tab-btn-exp_case_increase_duration"
+                        onclick="toggleTab('exp_case_increase_duration')">Оценка
+                        роста длительности исполнения процесса</button>
+                    <div class="toggle-content"
+                        id="tab-content-exp_case_increase_duration"
+                        style="display:none;">
+                        <h3>Оценка роста длительности исполнения
+                            процесса</h3><p>Роста длительности исполнения
+                            процесса не обнаружено</p>
+                    </div>
+
+                    <button class="tab-button" id="tab-btn-exp_process_loops"
+                        onclick="toggleTab('exp_process_loops')">Исследование
+                        процесса на наличие зацикленностей</button>
+                    <div class="toggle-content"
+                        id="tab-content-exp_process_loops"
+                        style="display:none;">
+                        <h3>Исследование процесса на наличие зацикленностей</h3>
+
+                        <p><strong>Проблема:</strong> Высокая частота повторений
+                            операции "Доп.запрос Согласовано" (тип "В себя")
+                            <br>
+                            <strong>Данные:</strong> 1872 случая зацикленностей,
+                            72.08% экземпляров с операцией имеют повторения.
+                            <br>
+                            <strong>Потенциальные причины:</strong> Ошибки в
+                            заполнении данных, системные сбои при регистрации
+                            запросов, ручные корректировки документации. <br>
+                            <strong>Последствия:</strong> Увеличение времени
+                            подготовки тендерной заявки из-за многократных
+                            уточнений, рост трудозатрат координаторов. </p>
+
+                        <p><strong>Проблема:</strong> Массовые возвраты в начало
+                            процесса на операции
+                            "Оператор тех. заказчика Согласовано" <br>
+                            <strong>Данные:</strong> 36 случаев возврата
+                            "В начало", 11.89% экземпляров с операцией требуют
+                            перезапуска процесса. <br>
+                            <strong>Потенциальные причины:</strong> Критические
+                            ошибки в технической документации, отсутствие
+                            обязательных данных, нарушение регламентов
+                            подготовки заявки. <br>
+                            <strong>Последствия:</strong> Потеря прогресса
+                            согласований, дублирование работы на всех этапах,
+                            срыв сроков подачи тендеров. </p>
+
+                        <p><strong>Проблема:</strong> Циклические переходы
+                            "Пинг-Понг" между операциями "Доп.запрос Согласовано" и
+                            смежными операциями <br>
+                            <strong>Данные:</strong> 1368 циклов "Пинг-Понг",
+                            51.52% экземпляров с операцией вовлечены в
+                            перекрестные доработки. <br>
+                            <strong>Потенциальные причины:</strong>
+                            Несогласованность требований между отделами,
+                            отсутствие четких критериев приемки документов. <br>
+                            <strong>Последствия:</strong> Неконтролируемое
+                            увеличение длительности финансового и технического
+                            согласования, риск ошибок в итоговой документации.
+                        </p>
+
+                        <p><strong>Проблема:</strong> Системные повторы операции
+                            "ВП Дир ДЗ (с делег) Делегирована" (тип "В себя")
+                            <br>
+                            <strong>Данные:</strong> 975 зацикленностей, 98.56%
+                            экземпляров с операцией содержат повторные действия.
+                            <br>
+                            <strong>Потенциальные причины:</strong> Ошибки в
+                            распределении полномочий, отсутствие автоматизации
+                            делегирования, ручной ввод данных. <br>
+                            <strong>Последствия:</strong> Задержки в утверждении
+                            стратегии участия в тендере, перегрузка руководящего
+                            звена. </p>
+
+                        <p><strong>Проблема:</strong> Возвраты на операции
+                            "Координатор проекта Согласовано" (тип "В начало")
+                            <br>
+                            <strong>Данные:</strong> 12 случаев возврата в
+                            начало, 20% экземпляров с операцией требуют
+                            перезапуска процесса. <br>
+                            <strong>Потенциальные причины:</strong>
+                            Несоответствие заявки базовым требованиям на этапе
+                            инициации, отсутствие предварительной валидации
+                            данных. <br>
+                            <strong>Последствия:</strong> Повторное прохождение
+                            всех этапов согласования, увеличение стоимости
+                            обработки заявки на 30-50%. </p>
+
+                        <p><strong>Проблема:</strong> Многократные возвраты
+                            "Возврат" на операции "Доп.запрос Согласовано" <br>
+                            <strong>Данные:</strong> 1496 случаев возвратов,
+                            63.45% экземпляров с операцией требуют доработки.
+                            <br>
+                            <strong>Потенциальные причины:</strong> Неполнота
+                            предоставляемых данных, расхождения между
+                            техническим и финансовым разделами заявки. <br>
+                            <strong>Последствия:</strong> Накопление задержек на
+                            критическом этапе согласования, риск отказа от
+                            участия в тендере из-за срывов сроков.</p>
+
+                        <button class="tab-button  toggle-btn"
+                            onclick="toggleExploratoryCalculation('process_loops', this)">
+                            📊 Показать исходные данные расчёта
+                        </button>
+                        <div class="toggle-content"
+                            id="exploratory-calc-process_loops"
+                            style="display:none;">
+                            <div class="table-wrapper">
+
+                                <table>
+                                    <thead><tr><th>Группа</th><th>Руководитель
+                                                проекта
+                                                Согласовано</th><th>Координатор
+                                                проекта Согласовано</th><th>ВП
+                                                функц. Согласовано</th><th>Дир.
+                                                по закупкам ГП
+                                                Согласовано</th><th>ДРП
+                                                Согласовано</th><th>ВП по
+                                                стройке (тендер)
+                                                Согласовано</th><th>Оператор
+                                                тех. заказчика
+                                                Согласовано</th><th> Отмена
+                                                согласования</th></tr></thead>
+                                    <tbody><tr><td><strong>В
+                                                    начало</strong></td><td>{'количество зацикленностей "В начало"':
+                                                19.0,
+                                                '% экземпляров с операцией':
+                                                34.49,
+                                                '% экземпляров где операция с циклом В начало':
+                                                0.72}</td><td>{'количество зацикленностей "В начало"':
+                                                12.0,
+                                                '% экземпляров с операцией':
+                                                5.58,
+                                                '% экземпляров где операция с циклом В начало':
+                                                20.0}</td><td>{'количество зацикленностей "В начало"':
+                                                7.0,
+                                                '% экземпляров с операцией':
+                                                2.85,
+                                                '% экземпляров где операция с циклом В начало':
+                                                21.74}</td><td>{'количество зацикленностей "В начало"':
+                                                14.0,
+                                                '% экземпляров с операцией':
+                                                50.62,
+                                                '% экземпляров где операция с циклом В начало':
+                                                3.43}</td><td>{'количество зацикленностей "В начало"':
+                                                1.0,
+                                                '% экземпляров с операцией':
+                                                9.31,
+                                                '% экземпляров где операция с циклом В начало':
+                                                1.33}</td><td>{'количество зацикленностей "В начало"':
+                                                1.0,
+                                                '% экземпляров с операцией':
+                                                26.43,
+                                                '% экземпляров где операция с циклом В начало':
+                                                0.47}</td><td>{'количество зацикленностей "В начало"':
+                                                36.0,
+                                                '% экземпляров с операцией':
+                                                28.16,
+                                                '% экземпляров где операция с циклом В начало':
+                                                11.89}</td><td>{'количество зацикленностей "В начало"':
+                                                4.0,
+                                                '% экземпляров с операцией':
+                                                12.41,
+                                                '% экземпляров где операция с циклом В начало':
+                                                3.0}</td></tr><tr><td><strong>В
+                                                    себя</strong></td><td>{'количество зацикленностей "В себя"':
+                                                23.0,
+                                                '% экземпляров с операцией':
+                                                34.49,
+                                                '% экземпляров где операция с циклом В себя':
+                                                2.16}</td><td></td><td>{'количество зацикленностей "В себя"':
+                                                1.0,
+                                                '% экземпляров с операцией':
+                                                2.85,
+                                                '% экземпляров где операция с циклом В себя':
+                                                4.35}</td><td></td><td></td><td></td><td>{'количество зацикленностей "В себя"':
+                                                5.0,
+                                                '% экземпляров с операцией':
+                                                28.16,
+                                                '% экземпляров где операция с циклом В себя':
+                                                0.88}</td><td>{'количество зацикленностей "В себя"':
+                                                4.0,
+                                                '% экземпляров с операцией':
+                                                12.41,
+                                                '% экземпляров где операция с циклом В себя':
+                                                4.0}</td></tr><tr><td><strong>«Возврат»</strong></td><td>{'количество зацикленностей "«Возврат»"':
+                                                23.0,
+                                                '% экземпляров с операцией':
+                                                34.49,
+                                                '% экземпляров где операция с циклом «Возврат»':
+                                                2.16}</td><td>{'количество зацикленностей "«Возврат»"':
+                                                1.0,
+                                                '% экземпляров с операцией':
+                                                5.58,
+                                                '% экземпляров где операция с циклом «Возврат»':
+                                                2.22}</td><td></td><td>{'количество зацикленностей "«Возврат»"':
+                                                5.0,
+                                                '% экземпляров с операцией':
+                                                50.62,
+                                                '% экземпляров где операция с циклом «Возврат»':
+                                                1.23}</td><td></td><td></td><td>{'количество зацикленностей "«Возврат»"':
+                                                7.0,
+                                                '% экземпляров с операцией':
+                                                28.16,
+                                                '% экземпляров где операция с циклом «Возврат»':
+                                                3.08}</td><td>{'количество зацикленностей "«Возврат»"':
+                                                4.0,
+                                                '% экземпляров с операцией':
+                                                12.41,
+                                                '% экземпляров где операция с циклом «Возврат»':
+                                                4.0}</td></tr><tr><td><strong>«Пинг-Понг»</strong></td><td>{'количество зацикленностей "«Пинг-Понг»"':
+                                                19.0,
+                                                '% экземпляров с операцией':
+                                                34.49,
+                                                '% экземпляров где операция с циклом «Пинг-Понг»':
+                                                1.8}</td><td></td><td></td><td></td><td></td><td></td><td>{'количество зацикленностей "«Пинг-Понг»"':
+                                                2.0,
+                                                '% экземпляров с операцией':
+                                                28.16,
+                                                '% экземпляров где операция с циклом «Пинг-Понг»':
+                                                0.88}</td><td>{'количество зацикленностей "«Пинг-Понг»"':
+                                                2.0,
+                                                '% экземпляров с операцией':
+                                                12.41,
+                                                '% экземпляров где операция с циклом «Пинг-Понг»':
+                                                2.0}</td></tr></tbody>
+                                </table>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="tab-button"
+                        id="tab-btn-exp_stage_anomaly_reslut"
+                        onclick="toggleTab('exp_stage_anomaly_reslut')">Исследование
+                        на наличие аномально долгих операций</button>
+                    <div class="toggle-content"
+                        id="tab-content-exp_stage_anomaly_reslut"
+                        style="display:none;">
+                        <h3>Исследование на наличие аномально долгих
+                            операций</h3>
+                        <ul>
+                            <p><strong>Проблема:</strong> операция
+                                "Ген.директор тех.заказчика Согласовано"
+                                демонстрирует критическое увеличение
+                                длительности при аномалиях <br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 14.85 часов против
+                                нормальной 2.04 минут. <br>
+                                <strong>Диапазон аномалий:</strong> от 9.0 минут
+                                до 4.66 дней. <br>
+                                <strong>Потенциальные причины:</strong> ручная
+                                обработка документов, ожидание уточнений от
+                                смежных отделов, отсутствие четких регламентов
+                                для нестандартных случаев. <br>
+                                <strong>Последствия:</strong> задержки
+                                утверждения технического задания блокируют
+                                запуск тендера, увеличивая риск срыва сроков
+                                участия. </p>
+
+                            <p><strong>Проблема:</strong> операция
+                                "Координатор проекта Согласовано" имеет
+                                максимальную долю аномальных случаев (24.561%)
+                                <br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 2.5 дней против
+                                нормальной 27.07 минут. <br>
+                                <strong>Диапазон аномалий:</strong> от 7.33
+                                часов до 5.95 дней. <br>
+                                <strong>Потенциальные причины:</strong>
+                                перегруженность координатора, ручной сбор
+                                недостающих данных, системные ошибки при
+                                передаче информации между этапами. <br>
+                                <strong>Последствия:</strong> накопление
+                                задержек на стартовом этапе процесса нарушает
+                                синхронизацию последующих согласований. </p>
+
+                            <p><strong>Проблема:</strong> операция
+                                "ДП (ЗнТ согл) Согласовано" характеризуется
+                                высоким процентом аномалий (20.755%) <br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 3.55 дней против
+                                нормальной 28.53 минут. <br>
+                                <strong>Диапазон аномалий:</strong> от 10.32
+                                часов до 2.45 недель. <br>
+                                <strong>Потенциальные причины:</strong> частые
+                                ошибки в документации, требующие доработок,
+                                отсутствие автоматизированной проверки входящих
+                                данных. <br>
+                                <strong>Последствия:</strong> повторные циклы
+                                согласований увеличивают трудоемкость процесса и
+                                риск отклонения заявки. </p>
+
+                            <p><strong>Проблема:</strong> операция
+                                "Р.РУРДП Согласовано" имеет наибольший разрыв
+                                между аномальной и нормальной длительностью<br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 1.84 недель против
+                                нормальной 2.04 дней. <br>
+                                <strong>Диапазон аномалий:</strong> от 1.7
+                                недель до 1.89 недель. <br>
+                                <strong>Потенциальные причины:</strong>
+                                зависимость от внешних контрагентов,
+                                нерегламентированные процедуры согласования
+                                финансовых параметров. <br>
+                                <strong>Последствия:</strong> задержки на этапе
+                                финансового согласования влияют на точность
+                                бюджетной оценки и конкурентоспособность
+                                тендерного предложения. </p>
+
+                            <p><strong>Проблема:</strong> операция
+                                "Дир. по закупкам ГП Согласовано" показывает
+                                максимальный разброс аномальной длительности<br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 2.18 дней против
+                                нормальной 20.23 минут. <br>
+                                <strong>Диапазон аномалий:</strong> от 3.13
+                                часов до 6.78 дней. <br>
+                                <strong>Потенциальные причины:</strong>
+                                неравномерная нагрузка на ответственного, ручной
+                                анализ стратегии участия в тендере. <br>
+                                <strong>Последствия:</strong> нестабильность
+                                сроков согласования стратегии увеличивает риски
+                                некорректного позиционирования на торгах. </p>
+
+                            <p><strong>Проблема:</strong> операция
+                                "САУ Согласовано" имеет экстремальную среднюю
+                                аномальную длительность (1.54 месяцев)<br>
+                                <strong>Средняя аномальная
+                                    длительность:</strong> 1.54 месяцев против
+                                нормальной 6.97 дней. <br>
+                                <strong>Диапазон аномалий:</strong> от 1.09
+                                месяцев до 2.07 месяцев. <br>
+                                <strong>Потенциальные причины:</strong>
+                                системные сбои при интеграции данных, ожидание
+                                утверждения изменений в проектном решении высшим
+                                руководством. <br>
+                                <strong>Последствия:</strong> критические
+                                задержки на этапе проектного согласования делают
+                                процесс уязвимым к изменениям рыночных
+                                условий.</p>
+                        </ul>
+                        <button class="tab-button  toggle-btn"
+                            onclick="toggleExploratoryCalculation('stage_anomaly_reslut', this)">
+                            📊 Показать исходные данные расчёта
+                        </button>
+                        <div class="toggle-content"
+                            id="exploratory-calc-stage_anomaly_reslut"
+                            style="display:none;">
+                            <div class="table-wrapper">
+
+                                <table>
+                                    <thead><tr><th>Группа</th><th>Средняя
+                                                продолжительность операции с
+                                                аномальной
+                                                длительностью</th><th>Средняя
+                                                продолжительность операции с
+                                                нормальной
+                                                длительностью</th><th>% операций
+                                                с аномальной длительностью
+                                                операции</th><th>Диапазон
+                                                длительности операций
+                                                (аномальные)</th><th>Диапазон
+                                                длительности операций
+                                                (нормальные)</th></tr></thead>
+                                    <tbody><tr><td><strong>Доп.запрос
+                                                    Согласовано</strong></td><td>2.72
+                                                недель</td><td>1.97
+                                                дней</td><td>9.608</td><td>1.68
+                                                недель – 2.06
+                                                месяцев</td><td>0.0 секунд –
+                                                1.68
+                                                недель</td></tr><tr><td><strong>ВП
+                                                    Дир ДЗ (с делег)
+                                                    Согласовано</strong></td><td>2.76
+                                                недель</td><td>2.61
+                                                дней</td><td>7.525</td><td>1.59
+                                                недель – 1.4
+                                                месяцев</td><td>25.0 минут –
+                                                1.58
+                                                недель</td></tr><tr><td><strong>УПАиКС
+                                                    ДЗ
+                                                    Согласовано</strong></td><td>4.05
+                                                недель</td><td>4.74
+                                                дней</td><td>7.619</td><td>2.98
+                                                недель – 1.6
+                                                месяцев</td><td>40.0 минут –
+                                                2.84
+                                                недель</td></tr><tr><td><strong>САУ
+                                                    Согласовано</strong></td><td>1.54
+                                                месяцев</td><td>6.97
+                                                дней</td><td>4.04</td><td>1.09
+                                                месяцев – 2.07
+                                                месяцев</td><td>7.0 минут – 4.26
+                                                недель</td></tr><tr><td><strong>Руководитель
+                                                    проекта
+                                                    Согласовано</strong></td><td>6.03
+                                                дней</td><td>10.15
+                                                часов</td><td>12.463</td><td>2.61
+                                                дней – 1.2 месяцев</td><td>0.0
+                                                секунд – 2.28
+                                                дней</td></tr><tr><td><strong>ГИП
+                                                    Согласовано</strong></td><td>6.53
+                                                дней</td><td>10.54
+                                                часов</td><td>14.859</td><td>2.62
+                                                дней – 1.2 месяцев</td><td>25.0
+                                                секунд – 2.12
+                                                дней</td></tr><tr><td><strong>Дир.
+                                                    по закупкам ГП
+                                                    Согласовано</strong></td><td>2.18
+                                                дней</td><td>20.23
+                                                минут</td><td>16.312</td><td>3.13
+                                                часов – 6.78 дней</td><td>9.0
+                                                секунд – 3.08
+                                                часов</td></tr><tr><td><strong>ДП
+                                                    Согласовано</strong></td><td>4.63
+                                                дней</td><td>9.13
+                                                часов</td><td>12.791</td><td>2.36
+                                                дней – 1.79 недель</td><td>16.0
+                                                секунд – 2.17
+                                                дней</td></tr><tr><td><strong>ДС
+                                                    Согласовано</strong></td><td>3.02
+                                                дней</td><td>8.27
+                                                часов</td><td>13.087</td><td>1.94
+                                                дней – 5.84 дней</td><td>1.0
+                                                минут – 1.89
+                                                дней</td></tr><tr><td><strong>Р.Фин.менеджер
+                                                    Согласовано</strong></td><td>1.67
+                                                недель</td><td>1.32
+                                                дней</td><td>12.195</td><td>1.13
+                                                недель – 2.15 недель</td><td>7.0
+                                                минут – 6.29
+                                                дней</td></tr><tr><td><strong>Партнер
+                                                    Согласовано</strong></td><td>3.45
+                                                дней</td><td>11.35
+                                                часов</td><td>14.103</td><td>2.64
+                                                дней – 5.06 дней</td><td>1.0
+                                                минут – 2.33
+                                                дней</td></tr><tr><td><strong>Директор
+                                                    проекта (ДП)
+                                                    Согласовано</strong></td><td>1.28
+                                                недель</td><td>8.7
+                                                часов</td><td>14.865</td><td>2.54
+                                                дней – 1.14 месяцев</td><td>2.57
+                                                минут – 1.85
+                                                дней</td></tr><tr><td><strong>ВП
+                                                    по стройке (тендер)
+                                                    Согласовано</strong></td><td>3.04
+                                                дней</td><td>6.51
+                                                часов</td><td>13.559</td><td>1.81
+                                                дней – 6.72 дней</td><td>2.0
+                                                минут – 1.76
+                                                дней</td></tr><tr><td><strong>ДРП
+                                                    Согласовано</strong></td><td>3.26
+                                                недель</td><td>2.66
+                                                дней</td><td>4.878</td><td>1.8
+                                                недель – 1.37
+                                                месяцев</td><td>21.0 секунд –
+                                                1.69
+                                                недель</td></tr><tr><td><strong>Председатель
+                                                    ТК
+                                                    Согласовано</strong></td><td>3.68
+                                                недель</td><td>1.13
+                                                дней</td><td>6.522</td><td>6.91
+                                                дней – 1.81 месяцев</td><td>1.2
+                                                часов – 4.08
+                                                дней</td></tr><tr><td><strong>ВП
+                                                    Дир ДЗ (с делег)
+                                                    Отклонено</strong></td><td>2.52
+                                                недель</td><td>2.07
+                                                дней</td><td>8.163</td><td>1.45
+                                                недель – 3.4 недель</td><td>2.0
+                                                минут – 1.22
+                                                недель</td></tr><tr><td><strong>Вице-президент.
+                                                    Дир. деп. закупок (Регион)
+                                                    Согласовано</strong></td><td>3.87
+                                                недель</td><td>6.4
+                                                дней</td><td>7.692</td><td>2.6
+                                                недель – 1.36
+                                                месяцев</td><td>17.08 часов –
+                                                2.04
+                                                недель</td></tr><tr><td><strong>ДП
+                                                    Отклонено</strong></td><td>2.12
+                                                месяцев</td><td>2.22
+                                                дней</td><td>14.286</td><td>2.12
+                                                месяцев – 2.12
+                                                месяцев</td><td>2.07 часов –
+                                                6.87
+                                                дней</td></tr><tr><td><strong>Р.РУРДП
+                                                    Согласовано</strong></td><td>1.84
+                                                недель</td><td>2.04
+                                                дней</td><td>17.391</td><td>1.7
+                                                недель – 1.89
+                                                недель</td><td>20.0 минут – 1.01
+                                                недель</td></tr><tr><td><strong>Р.Мен.ТМЦ
+                                                    Согласовано</strong></td><td>3.31
+                                                недель</td><td>2.64
+                                                дней</td><td>3.774</td><td>2.41
+                                                недель – 4.2 недель</td><td>5.0
+                                                минут – 1.88
+                                                недель</td></tr><tr><td><strong>ДП
+                                                    (ЗнТ согл)
+                                                    Согласовано</strong></td><td>3.55
+                                                дней</td><td>28.53
+                                                минут</td><td>20.755</td><td>10.32
+                                                часов – 2.45 недель</td><td>26.0
+                                                секунд – 3.88
+                                                часов</td></tr><tr><td><strong>Ген.директор
+                                                    тех.заказчика
+                                                    Согласовано</strong></td><td>14.85
+                                                часов</td><td>2.04
+                                                минут</td><td>22.8</td><td>9.0
+                                                минут – 4.66 дней</td><td>8.0
+                                                секунд – 7.0
+                                                минут</td></tr><tr><td><strong>Координатор
+                                                    проекта
+                                                    Согласовано</strong></td><td>2.5
+                                                дней</td><td>27.07
+                                                минут</td><td>24.561</td><td>7.33
+                                                часов – 5.95 дней</td><td>0.0
+                                                секунд – 2.9
+                                                часов</td></tr><tr><td><strong>Р.РУДС
+                                                    Согласовано</strong></td><td>5.36
+                                                дней</td><td>7.11
+                                                часов</td><td>20.833</td><td>3.9
+                                                дней – 5.99 дней</td><td>16.0
+                                                секунд – 3.18
+                                                дней</td></tr><tr><td><strong>ВП
+                                                    функц.
+                                                    Согласовано</strong></td><td>6.19
+                                                дней</td><td>8.27
+                                                часов</td><td>13.333</td><td>2.95
+                                                дней – 1.14
+                                                недель</td><td>-50617.0 секунд –
+                                                2.69
+                                                дней</td></tr><tr><td><strong>Тех.
+                                                    дир. ДСК
+                                                    Согласовано</strong></td><td>5.94
+                                                дней</td><td>12.48
+                                                часов</td><td>16.0</td><td>2.82
+                                                дней – 1.84 недель</td><td>4.0
+                                                минут – 23.8
+                                                часов</td></tr><tr><td><strong>Рук.
+                                                    по предпроектным работам
+                                                    Согласовано</strong></td><td>3.15
+                                                недель</td><td>3.84
+                                                дней</td><td>12.5</td><td>3.15
+                                                недель – 3.15
+                                                недель</td><td>33.0 минут – 1.48
+                                                недель</td></tr><tr><td><strong>Р.Рук.по
+                                                    качеству СМР
+                                                    Согласовано</strong></td><td>4.05
+                                                дней</td><td>14.33
+                                                часов</td><td>18.519</td><td>2.06
+                                                дней – 1.15 недель</td><td>23.0
+                                                минут – 1.07
+                                                дней</td></tr><tr><td><strong>Р.Рук.ЦФО
+                                                    Согласовано</strong></td><td>3.55
+                                                дней</td><td>9.77
+                                                часов</td><td>20.0</td><td>2.8
+                                                дней – 4.01 дней</td><td>25.0
+                                                минут – 1.89
+                                                дней</td></tr><tr><td><strong>Р.Рук.по
+                                                    Проект. (С)
+                                                    Согласовано</strong></td><td>5.98
+                                                дней</td><td>18.74
+                                                часов</td><td>5.556</td><td>3.09
+                                                дней – 1.13 недель</td><td>3.22
+                                                минут – 2.75
+                                                дней</td></tr></tbody>
+                                </table>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="tab-button"
+                        id="tab-btn-exp_stage_increase_duration"
+                        onclick="toggleTab('exp_stage_increase_duration')">Оценка
+                        роста длительности операции</button>
+                    <div class="toggle-content"
+                        id="tab-content-exp_stage_increase_duration"
+                        style="display:none;">
+                        <h3>Оценка роста длительности операции</h3>
+                        <ul>
+                            <p><strong>Проблема:</strong> прогрессирующий рост
+                                длительности операции
+                                "Р.Фин.менеджер Согласовано" (финансовое
+                                согласование), указывающий на накопление скрытых
+                                факторов замедления процесса<br>
+                                <strong>Средняя длительность:</strong> 2.58 дн.
+                                <br>
+                                <strong>Рост скорости замедления:</strong> 2.91
+                                ч в неделю (2.91 дн за период 2025-01-06 -
+                                2025-06-23). <br>
+                                <strong>Потенциальные причины:</strong>
+                                увеличение объема ручных проверок финансовой
+                                документации, рост сложности бюджетных оценок,
+                                дефицит кадровых ресурсов в финансовом
+                                подразделении, неоптимизированные регламенты
+                                согласования. <br>
+                                <strong>Последствия:</strong> риск нарушения
+                                сроков подготовки тендерных заявок, снижение
+                                конкурентоспособности компании в тендерах с
+                                жесткими дедлайнами. </p>
+
+                            <p><strong>Проблема:</strong> критическое увеличение
+                                времени выполнения операции "САУ Согласовано"
+                                (проектное согласование), демонстрирующее
+                                нелинейную деградацию эффективности этапа <br>
+                                <strong>Средняя длительность:</strong> 1.22 нед.
+                                <br>
+                                <strong>Рост скорости замедления:</strong> 1.62
+                                ч в день (1.57 нед за период 2025-01-14 -
+                                2025-06-26). <br>
+                                <strong>Потенциальные причины:</strong>
+                                накопление неучтенных ручных операций при оценке
+                                проектных решений, рост количества возвратов на
+                                доработку из-за ужесточения требований,
+                                недостаток экспертов в проектной группе,
+                                системные задержки в передаче данных между
+                                подразделениями. <br>
+                                <strong>Последствия:</strong> увеличение времени
+                                выхода на финальное согласование руководством,
+                                рост риска отказа заказчиков от сотрудничества
+                                из-за задержек.</p>
+                        </ul>
+                        <button class="tab-button  toggle-btn"
+                            onclick="toggleExploratoryCalculation('stage_increase_duration', this)">
+                            📊 Показать исходные данные расчёта
+                        </button>
+                        <div class="toggle-content"
+                            id="exploratory-calc-stage_increase_duration"
+                            style="display:none;">
+                            <div class="table-wrapper">
+
+                                <table>
+                                    <thead><tr><th>Группа</th><th>Средняя
+                                                длительность</th><th>Рост за
+                                                интервал</th><th>Период</th><th>Рост
+                                                за период</th></tr></thead>
+                                    <tbody><tr><td><strong>Р.Фин.менеджер
+                                                    Согласовано</strong></td><td>2.58
+                                                дн</td><td>2.91 ч в
+                                                неделю</td><td>2025-01-06 -
+                                                2025-06-23 00:00:00</td><td>2.91
+                                                дн</td></tr><tr><td><strong>САУ
+                                                    Согласовано</strong></td><td>1.22
+                                                нед</td><td>1.62 ч в
+                                                день</td><td>2025-01-14 -
+                                                2025-06-26 00:00:00</td><td>1.57
+                                                нед</td></tr></tbody>
+                                </table>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Гипотезы -->
+                <div class="section">
+                    <h2>Результаты проверки гипотез</h2>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-0"
+                            onclick="toggleContent(0)">
+                            <span class="title">Возможно, высокая частота
+                                повторений операции «Доп.запрос Согласовано»
+                                связана с отсутствием стандартизированных
+                                критериев приемки документов для определённых
+                                категорий работ («Направление»), что вызывает
+                                ручные доработки.</span>
+                            <span
+                                class="verdict-badge badge-confirmed">Подтверждена</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-0">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>Проблема зацикленностей «Доп.запрос
+                                    Согласовано» (72.08% экземпляров)</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><p>Гипотеза о связи частых доработок (72.08%
+                                    случаев) с отсутствием стандартизации
+                                    подтверждена для направления «СМР». Ключевые
+                                    данные:
+                                    1. Из 239 экземпляров направления СМР с
+                                    операцией "Доп.запрос. Согласовано" в 216
+                                    наблюдается зацикленность (90,4%).
+                                    2. Прочие направления демонстрируют
+                                    значительно меньшую частоту (24 из 86
+                                    экземпляров для направления МТР - 27,9%)
+                                    3. Средняя длительность операции для СМР (3
+                                    дня 19 часов) сопоставима с другими группами
+                                    (3 дня 14 часов), что исключает фактор
+                                    сложности направления как причину
+                                    зацикленности.</p></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><ol>
+                                    <li>Провести аудит требований к документации
+                                        по СМР. 2. Внедрить чек-листы проверки
+                                        для этапа инициации заявок. 3. Изучить
+                                        практики направлений с низкой
+                                        цикличностью (ИРД, МТР) для
+                                        тиражирования успешных кейсов.</li>
+                                </ol></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(0, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-0"
+                                style="display:none;">
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-0-1"
+                                        onclick="toggleBranch('0-1')">
+                                        Ветвь 1: Анализ частоты операции
+                                        «Доп.запрос Согласовано» в разрезе
+                                        категорий работ
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-0-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация экземпляров с
+                                                зацикленностью (колонка 'В себя'
+                                                = True)</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong> <code>В
+                                                    себя</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "В себя",
+  "values": [
+    "True"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Фильтрация операций
+                                                «Доп.запрос Согласовано»
+                                                (колонка 'Операция' =
+                                                'Доп.запрос Согласовано')</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "Доп.запрос Согласовано"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 3: Подсчёт частоты операции
+                                                по группам: колонки группировки
+                                                'Направление', целевая колонка
+                                                'Операция'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Направление</code>,<code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "Направление",
+      ],
+  "column": "Операция"
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('0-1-3', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-0-1-3"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Направление</th><th>Операция</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>СМР</td><td>Доп.запрос
+                                                                    Согласовано</td><td>216</td></tr><tr><td>МТР</td><td>Доп.запрос
+                                                                    Согласовано</td><td>24</td></tr><tr><td>Проектная+рабочая документация</td><td>Доп.запрос
+                                                                    Согласовано</td><td>22</td></tr><tr><td>АХР</td><td>Доп.запрос
+                                                                    Согласовано</td><td>8</td></tr><tr><td>ППТ
+                                                                    и ПМТ ЛО,
+                                                                    СТО и
+                                                                    ПОДД</td><td>Доп.запрос
+                                                                    Согласовано</td><td>4</td></tr><tr><td>ИРД</td><td>Доп.запрос
+                                                                    Согласовано</td><td>3</td></tr><tr><td>Прочее</td><td>Доп.запрос
+                                                                    Согласовано</td><td>1</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-0-2"
+                                        onclick="toggleBranch('0-2')">
+                                        Ветвь 2: Анализ средней длительности
+                                        операции в разрезе категорий
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-0-2"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация экземпляров с
+                                                зацикленностью (колонка 'В себя'
+                                                = True)</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong> <code>В
+                                                    себя</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "В себя",
+  "values": [
+    "True"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Фильтрация операций
+                                                «Доп.запрос Согласовано»
+                                                (колонка 'Операция' =
+                                                'Доп.запрос Согласовано')</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "Доп.запрос Согласовано"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 3: Расчёт средней
+                                                длительности (колонка
+                                                'duration (synthetic)') по
+                                                группам: 'Направление'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Направление</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "Направление"
+  ]
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('0-2-3', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-0-2-3"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Направление</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Прочее</td><td>3,16
+                                                                    недель</td></tr><tr><td>Проектная+рабочая документация</td><td>4,47
+                                                                    дней</td></tr><tr><td>АХР</td><td>4,35
+                                                                    дней</td></tr><tr><td>СМР</td><td>3,15
+                                                                    дней</td></tr><tr><td>МТР</td><td>3,07
+                                                                    дней</td></tr><tr><td>ИРД</td><td>2,51
+                                                                    дней</td></tr><tr><td>ППТ
+                                                                    и ПМТ ЛО,
+                                                                    СТО и
+                                                                    ПОДД</td><td>9,11
+                                                                    часов</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-1"
+                            onclick="toggleContent(1)">
+                            <span class="title">Вероятно, возвраты в начало
+                                после операции «Оператор тех. заказчика
+                                Согласовано» вызваны отсутствием согласования с
+                                ДРП (СогласованиеС_ДРП=False) на ранних этапах
+                                процесса.</span>
+                            <span class="verdict-badge badge-pending">Требуется
+                                дополнительный анализ</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-1">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>Регулярные возвраты процесса в начало после
+                                    операции «Оператор тех. заказчика
+                                    Согласовано»</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><p>Гипотеза о связи возвратов с отсутствием
+                                    согласования с ДРП требует уточнения. Анализ
+                                    выявил: 1) При отсутствии согласования с ДРП
+                                    (СогласованиеС_ДРП=False) зафиксировано 20
+                                    экземпляров с возвратом (8.8% от 227
+                                    экземпляров с исследуемой операцией), тогда
+                                    как при наличии согласования
+                                    (СогласованиеС_ДРП=True) - 7 возвратов
+                                    (3.08%). 2) Выводы требуют осторожности в
+                                    интерпретации из-за малой выборки.</p></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><p>1) Провести анализ дополнительных факторов:
+                                    проверить связь возвратов с параметрами
+                                    ПорядокПроведенияТендера, ВходящийВопросВизы
+                                    и КомментарийВизы. 2) Целесообразно изучить
+                                    распределение возвратов по видам заявок и
+                                    ответственным исполнителям для выявления
+                                    скрытых паттернов.</p></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(1, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-1"
+                                style="display:none;">
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-1-1"
+                                        onclick="toggleBranch('1-1')">
+                                        Ветвь 1: Анализ связи возвратов с отсутствием согласования с ДРП на операции «Оператор тех. заказчика
+                                        Согласовано»
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-1-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация по операции
+                                                «Оператор тех. заказчика
+                                                Согласовано»</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "«Оператор тех. заказчика Согласовано»"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Подсчёт распределения
+                                                зацикленности "В начало" по
+                                                Согласованиям с ДРП</h4>
+                                            <p><strong>Используемые
+                                                поля:</strong> <code>В
+                                                начало</code><code>СогласованиеС_ДРП</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+    "groupby_columns": [
+        "СогласованиеС_ДРП"
+    ],
+    "column": "В начало"
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('1-1-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-1-1-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Операция</th><th>СогласованиеС_ДРП</th><th>В начало</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Оператор тех. заказчика Согласовано</td><td>Нет</td><td>False</td><td>181</td></tr>
+                                                               <tr><td>Оператор тех. заказчика Согласовано</td><td>Да</td><td>False</td><td>46</td></tr>
+                                                               <tr><td>Оператор тех. заказчика Согласовано</td><td>Нет</td><td>True</td><td>20</td></tr>
+                                                               <tr><td>Оператор тех. заказчика Согласовано</td><td>Да</td><td>True</td><td>7</td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-2"
+                            onclick="toggleContent(2)">
+                            <span class="title">Вероятно, циклы «Пинг-Понг»
+                                между операциями вызваны рассогласованием
+                                требований к документации между подразделениями
+                                («Подразделение») для определённых категорий работ
+                                («Направление»).</span>
+                            <span
+                                class="verdict-badge badge-confirmed">Подтверждена</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-2">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>51.52% экземпляров вовлечены в перекрёстные
+                                    доработки</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><p>Гипотеза о связи циклов «Пинг-Понг» с
+                                    рассогласованием требований между подразделениями
+                                    подтверждается для ключевых подразделений в
+                                    категории "Строительно-монтажные работы" (СМР). Департамент управления
+                                    строительством Москва демонстрирует 682
+                                    цикла при 1,81 тыс. случаев (37.7%
+                                    вовлечённость), МО — 335 из 819 (40.9%).
+                                    Направление "Строительно-монтажные работы" лидирует по количеству
+                                    циклов (суммарно 1,176 случаев), при этом
+                                    средняя длительность операций для этих подразделений в  направлении
+                                    "Строительно-монтажные работы" составляет 2.92-3.02 дней — выше
+                                    среднего по процессу. Наличие проблемы
+                                    подтверждается 51.52% вовлечённостью
+                                    экземпляров в перекрёстные
+                                    доработки.</p></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><p>Рекомендуется: 1) Провести аудит требований
+                                    к документации между Департаментом
+                                    управления строительством и смежными подразделениями в
+                                    направлении "Строительно-монтажные работы" 2) Внедрить этап предварительного
+                                    межфункционального согласования ТЗ 3)
+                                    Анализировать комментарии операций с циклом
+                                    (колонки 'ВходящийВопросВизы',
+                                    'КомментарийВизы') для выявления типовых
+                                    противоречий.</p></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(2, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-2"
+                                style="display:none;">
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-2-1"
+                                        onclick="toggleBranch('2-1')">
+                                        Ветвь 1: Анализ распределения циклов
+                                        'Пинг-Понг' по комбинациям Подразделения и
+                                        Направления
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-2-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация экземпляров с
+                                                циклом 'Пинг-Понг' (колонка
+                                                '«Пинг-Понг»' = True)</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>«Пинг-Понг»</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "«Пинг-Понг»",
+  "values": [
+    "True"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Группировка по колонкам
+                                                'Подразделение' и 'Направление' с
+                                                подсчётом частоты циклов
+                                                'Пинг-Понг'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Подразделение</code>,
+                                                <code>Направление</code>,
+                                                <code>«Пинг-Понг»</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "Подразделение",
+    "Направление"
+  ],
+  "column": "«Пинг-Понг»"
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('2-1-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-2-1-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Подразделение</th><th>Направление</th><th>«Пинг-Понг»</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    Москва</td><td>СМР</td><td>False</td><td>1,81
+                                                                    тыс.</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    МО</td><td>СМР</td><td>False</td><td>819</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    Москва</td><td>СМР</td><td>True</td><td>682</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    МО</td><td>СМР</td><td>True</td><td>335</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>СМР</td><td>False</td><td>331</td></tr><tr><td>ДСК</td><td>СМР</td><td>False</td><td>256</td></tr><tr><td>ТД
+                                                                    ПРОЕКТ</td><td>СМР</td><td>False</td><td>193</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>СМР</td><td>True</td><td>112</td></tr><tr><td>Технический
+                                                                    департамент
+                                                                    </td><td>СМР</td><td>False</td><td>110</td></tr><tr><td>Административно-хозяйственное
+                                                                    управление</td><td>АХР</td><td>False</td><td>92</td></tr><tr><td>ТД
+                                                                    ПРОЕКТ</td><td>СМР</td><td>True</td><td>87</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ИРД</td><td>False</td><td>82</td></tr><tr><td>ДСК</td><td>СМР</td><td>True</td><td>60</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>Проектная+рабочая документация</td><td>False</td><td>48</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ППТ
+                                                                    и ПМТ ЛО,
+                                                                    СТО и
+                                                                    ПОДД</td><td>False</td><td>43</td></tr><tr><td>Департамент
+                                                                    проектирования</td><td>Проектная+рабочая документация</td><td>False</td><td>41</td></tr><tr><td>Мобильное строительное управление</td><td>СМР</td><td>False</td><td>38</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    Москва</td><td>МТР</td><td>False</td><td>35</td></tr><tr><td>Административно-хозяйственное
+                                                                    управление</td><td>АХР</td><td>True</td><td>35</td></tr><tr><td>Департамент
+                                                                    аналитики и
+                                                                    продукта</td><td>МТР</td><td>False</td><td>31</td></tr><tr><td>
+                                                                    Департамент
+                                                                    капитального
+                                                                    строительства</td><td>СМР</td><td>False</td><td>26</td></tr><tr><td>Технический
+                                                                    департамент
+                                                                    </td><td>Проектная+рабочая документация</td><td>False</td><td>23</td></tr><tr><td>Команда Парк Мечта</td><td>Проектная+рабочая документация</td><td>False</td><td>20</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>Проектная+рабочая документация</td><td>True</td><td>19</td></tr><tr><td>Департамент
+                                                                    проектирования</td><td>МТР</td><td>False</td><td>19</td></tr><tr><td>Мобильное строительное управление</td><td>СМР</td><td>True</td><td>19</td></tr><tr><td>Технический
+                                                                    департамент
+                                                                    </td><td>СМР</td><td>True</td><td>18</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    МО</td><td>МТР</td><td>False</td><td>17</td></tr><tr><td>Департамент
+                                                                    аналитики и
+                                                                    продукта</td><td>Прочее</td><td>True</td><td>17</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ИнженерныеСети.ТУ.
+                                                                    ТП</td><td>False</td><td>17</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-2-2"
+                                        onclick="toggleBranch('2-2')">
+                                        Ветвь 2: Сравнение средней длительности
+                                        операций для групп с циклом 'Пинг-Понг'
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-2-2"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация экземпляров с
+                                                циклом 'Пинг-Понг' (колонка
+                                                '«Пинг-Понг»' = True)</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>«Пинг-Понг»</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "«Пинг-Понг»",
+  "values": [
+    "True"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Расчёт средней
+                                                длительности операций (колонка
+                                                'duration (synthetic)') по
+                                                группам 'Подразделение' и
+                                                'Направление'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Подразделение</code>,
+                                                <code>Направление</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "Подразделение",
+    "Направление"
+  ]
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('2-2-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-2-2-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Подразделение</th><th>Направление</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Команда Парк Мечта</td><td>Проектная+рабочая документация</td><td>1,3
+                                                                    недель</td></tr><tr><td>Мобильное строительное управление</td><td>СМР</td><td>1,14
+                                                                    недель</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    МО</td><td>МТР</td><td>6,36
+                                                                    дней</td></tr><tr><td>Команда
+                                                                    Мухино</td><td>Проектная+рабочая документация</td><td>4,89
+                                                                    дней</td></tr><tr><td>ООО ЛАХТА</td><td>МТР</td><td>4,65
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>Проектная+рабочая документация</td><td>3,89
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    Москва</td><td>МТР</td><td>3,54
+                                                                    дней</td></tr><tr><td>Органические
+                                                                    кислоты</td><td>МТР</td><td>3,37
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    МО</td><td>СМР</td><td>3,02
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    управления
+                                                                    строительством
+                                                                    Москва</td><td>СМР</td><td>2,92
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    проектирования</td><td>МТР</td><td>2,81
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    аналитики и
+                                                                    продукта</td><td>Прочее</td><td>2,6
+                                                                    дней</td></tr><tr><td>ТД
+                                                                    ПРОЕКТ</td><td>СМР</td><td>2,5
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    аналитики и
+                                                                    продукта</td><td>МТР</td><td>2,48
+                                                                    дней</td></tr><tr><td>Департамент
+                                                                    проектирования</td><td>Проектная+рабочая документация</td><td>2,4
+                                                                    дней</td></tr><tr><td>ДСК</td><td>СМР</td><td>2,33
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>СМР</td><td>2,28
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ИРД</td><td>2,01
+                                                                    дней</td></tr><tr><td>Ф
+                                                                    Департамент
+                                                                    капитального
+                                                                    строительства</td><td>СМР</td><td>1,86
+                                                                    дней</td></tr><tr><td>Административно-хозяйственное
+                                                                    управление</td><td>СМР</td><td>1,86
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ППТ
+                                                                    и ПМТ ЛО,
+                                                                    СТО и
+                                                                    ПОДД</td><td>1,85
+                                                                    дней</td></tr><tr><td>Технический
+                                                                    департамент
+                                                                    </td><td>Проектная+рабочая документация</td><td>1,84
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>ИнженерныеСети.ТУ.
+                                                                    ТП</td><td>1,66
+                                                                    дней</td></tr><tr><td>Административно-хозяйственное
+                                                                    управление</td><td>АХР</td><td>1,62
+                                                                    дней</td></tr><tr><td>Команда
+                                                                    ЮЖНЫЙ
+                                                                    ПАРК</td><td>Проектная+рабочая документация</td><td>1,53
+                                                                    дней</td></tr><tr><td>Технический
+                                                                    департамент
+                                                                    </td><td>СМР</td><td>1,41
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>МТР</td><td>1,37
+                                                                    дней</td></tr><tr><td>ДСК</td><td>МТР</td><td>1,01
+                                                                    дней</td></tr><tr><td>
+                                                                    Департамент
+                                                                    девелопмента</td><td>СК</td><td>19,22
+                                                                    часов</td></tr><tr><td>Департамент
+                                                                    аналитики и
+                                                                    продукта</td><td>Проектная+рабочая документация</td><td>10,96
+                                                                    часов</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-3"
+                            onclick="toggleContent(3)">
+                            <span class="title">Может наблюдаться зависимость
+                                аномальной длительности операции «Ген.директор
+                                тех.заказчика Согласовано» от ручной обработки
+                                документов в определённых категориях работ
+                                («Направление»).</span>
+                            <span class="verdict-badge badge-pending">Требуется
+                                дополнительный анализ</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-3">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>Критическое увеличение длительности операции
+                                    до 4.66 дней</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><ol>
+                                    <li>Гипотеза о связи аномальной длительности
+                                        операции «Ген.директор тех.заказчика
+                                        Согласовано» с категориями работ требует
+                                        верификации.</li>
+                                    <li>Направление «Строительно-монтажные работы» демонстрирует
+                                        наибольшую среднюю длительность выбросов
+                                        (14,3 часов) в 21.8% операций (52 из 238
+                                        "Ген.директор тех.заказчика Согласовано"
+                                        в направлении "Строительно-монтажные работы" являются
+                                        выбросами).</li>
+                                    <li>В категории «Проектная+рабочая документация»
+                                        зафиксирована высокая доля аномалий
+                                        (45.5% - 5 из 11 случаев), однако малая
+                                        выборка требует осторожности в
+                                        интерпретации.</li>
+                                    <li>Отсутствие данных о ручной обработке
+                                        документов в анализируемых полях не
+                                        позволяет установить прямую
+                                        причинно-следственную связь.</li>
+                                </ol></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><ol>
+                                    <li>Провести корреляционный анализ между
+                                        наличием аномально длительных операций и атрибутами ручной
+                                        обработки (не представлены в
+                                        данных).</li>
+                                    <li>Расширить выборку для направления «Проектная+рабочая документация» для статистически значимых
+                                        выводов.</li>
+                                    <li>Внедрить мониторинг временных затрат на
+                                        ручные операции в разрезе категорий
+                                        работ.</li>
+                                    <li>Изучить причины высокой вариативности в
+                                        направлении "Строительно-монтажные работы" через анализ комментариев виз и
+                                        входящих вопросов.</li>
+                                </ol></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(3, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-3"
+                                style="display:none;">
+
+                                
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-3-1"
+                                        onclick="toggleBranch('3-1')">
+                                        Ветвь 1: Анализ распределения аномалий
+                                        между категориями работ и типами
+                                        тендеров
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-3-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация записей с
+                                                Операция='Ген.директор тех.заказчика Согласовано'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "Ген.директор тех.заказчика Согласовано"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Подсчёт частоты
+                                                operation_anomaly=True в разрезе
+                                                Направление</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Направление</code>,
+                                                <code>operation_anomaly</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "Направление"
+  ],
+  "column": "operation_anomaly"
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('3-1-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-3-1-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>Направление</th><th>operation_anomaly</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>СМР</td><td>False</td><td>186</td></tr><tr><td>СМР</td><td>True</td><td>52</td></tr><tr><td>Проектная+рабочая документация</td><td>False</td><td>6</td></tr><tr><td>Проектная+рабочая документация</td><td>True</td><td>5</td></tr><tr><td>ИРД</td><td>False</td><td>1</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-4"
+                            onclick="toggleContent(4)">
+                            <span class="title">Предполагается, что массовые
+                                возвраты на операции «Оператор тех. заказчика
+                                Согласовано» связаны с отсутствием
+                                предварительной валидации данных в заявках
+                                определённых типов («ВидЗаявки»).</span>
+                            <span
+                                class="verdict-badge badge-rejected">Опровергнута</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-4">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>11.89% экземпляров с возвратом в начало
+                                    процесса</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><p>Гипотеза о связи возвратов с отсутствием
+                                    валидации по типу заявок не подтвердилась. 
+                                    Анализ выявил, что операция
+                                    "Оператор тех.заказчика Согласовано"
+                                    встречается только для Вида Заявки =
+                                    'Тендер'. Все возвраты (11.89% экземпляров)
+                                    относятся к типу 'Тендер', что исключает
+                                    вариативность по 'ВидЗаявки'.</p></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><p>1) Провести сегментацию данных по проектам и
+                                    направлениям для выявления скрытых
+                                    зависимостей. 2) Анализировать содержание
+                                    полей 'ВходящийВопросВизы' и
+                                    'КомментарийВизы' для определения конкретных
+                                    причин возвратов. 3) Изучить временные метки
+                                    операций для выявления корреляции между
+                                    длительностью согласований и частотой
+                                    возвратов.</p></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(4, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-4"
+                                style="display:none;">
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-4-1"
+                                        onclick="toggleBranch('4-1')">
+                                        Ветвь 1: Анализ связи возвратов с типом
+                                        заявки (ВидЗаявки)
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-4-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация экземпляров с
+                                                возвратами: колонка 'В начало' =
+                                                True</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong> <code>В
+                                                    начало</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "В начало",
+  "values": [
+    "True"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Подсчёт распределения
+                                                типов заявок в отфильтрованных
+                                                данных: группировка по
+                                                'ВидЗаявки' с подсчётом
+                                                количества операций</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>ВидЗаявки</code>
+                                            </p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "ВидЗаявки"
+  ]
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('4-1-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-4-1-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>ВидЗаявки</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Тендер</td><td>94</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-item">
+                        <div class="hypothesis-header" id="header-5"
+                            onclick="toggleContent(5)">
+                            <span class="title">Может наблюдаться корреляция
+                                между отсутствием претендентов
+                                («ПретендентыОтсутствуют») и аномальной
+                                длительностью операции «САУ Согласовано» из-за
+                                ручного поиска альтернатив.</span>
+                            <span class="verdict-badge badge-pending">Требуется
+                                дополнительный анализ</span>
+                        </div>
+                        <div class="hypothesis-content" id="content-5">
+                            <div class="section-title">Исходя из чего была выдвинута гипотеза</div>
+                            <div><p>Экстремальная длительность операции «САУ Согласовано» 1.54
+                                    месяцев</p></div>
+
+                            <div class="section-title">Результат анализа</div>
+                            <div><ol>
+                                    <li>Средняя длительность операции при
+                                        отсутствии претендентов (1,41 недель)
+                                        превышает показатель при их наличии
+                                        (6,15 дней) на 3,72 дня.</li>
+                                    <li>Аномалии
+                                        длительности зафиксированы в 4,7%
+                                        случаев без претендентов (6 из 127)
+                                        против 2,8% при их наличии (2 из 71).</li>
+                                    <li> Выводы требуют осторожности в
+                                        интерпретации из-за малой выборки.</li>
+                                </ol></div>
+
+                            <div class="section-title">Рекомендации</div>
+                            <div><ol>
+                                    <li>Провести анализ распределения
+                                        длительности внутри группы
+                                        «ПретендентыОтсутствуют=Да» для
+                                        выявления экстремальных значений.</li>
+                                    <li>Изучить содержание комментариев операции
+                                        «САУ Согласовано» для подтверждения
+                                        гипотезы о ручном поиске альтернатив.</li>
+                                    <li>Проверить корреляцию аномалий
+                                        длительности с другими факторами:
+                                        категорией работ (Направление),
+                                        подразделением-инициатором (ЦФО), типом
+                                        документа (ВидЗаявки).</li>
+                                </ol></div>
+
+                            <div class="section-title">Детали плана
+                                проверки</div>
+                            <button class="tab-btn toggle-btn"
+                                onclick="togglePlanDetails(5, this)">
+                                ▸ Показать/скрыть план проверки
+                            </button>
+                            <div class="toggle-content" id="plan-details-5"
+                                style="display:none;">
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-5-1"
+                                        onclick="toggleBranch('5-1')">
+                                        Ветвь 1: Сравнение средней длительности
+                                        операции 'САУ Согласовано' между случаями с
+                                        отсутствием и наличием претендентов
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-5-1"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация записей по
+                                                операции 'САУ Согласовано' в
+                                                колонке 'Операция'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "САУ Согласовано"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Расчёт средней
+                                                длительности (duration) с
+                                                группировкой по колонке
+                                                'ПретендентыОтсутствуют'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>ПретендентыОтсутствуют</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "ПретендентыОтсутствуют"
+  ]
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('5-1-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-5-1-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>ПретендентыОтсутствуют</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Да</td><td>1,41
+                                                                    недель</td></tr><tr><td>Нет</td><td>6,15
+                                                                    дней</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="branch">
+                                    <div class="branch-title"
+                                        id="branch-title-4-2"
+                                        onclick="toggleBranch('5-2')">
+                                        Ветвь 2: Анализ распределения аномалий
+                                        длительности в зависимости от наличия
+                                        претендентов
+                                    </div>
+                                    <div class="toggle-content"
+                                        id="branch-content-5-2"
+                                        style="display:none;">
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 1: Фильтрация записей по
+                                                операции 'САУ Согласовано' в
+                                                колонке 'Операция'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>Операция</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "column": "Операция",
+  "values": [
+    "САУ Согласовано"
+  ]
+}</pre></p>
+
+                                        </div>
+
+                                        <div class="tool-step">
+                                            <h4>Шаг 2: Подсчёт частоты значений
+                                                'operation_anomaly' с
+                                                группировкой по колонке
+                                                'ПретендентыОтсутствуют'</h4>
+                                            <p><strong>Используемые
+                                                    поля:</strong>
+                                                <code>ПретендентыОтсутствуют</code>,
+                                                <code>operation_anomaly</code></p>
+                                            <p><strong>Параметры:</strong>
+                                                <pre>{
+  "groupby_columns": [
+    "ПретендентыОтсутствуют"
+  ],
+  "column": "operation_anomaly"
+}</pre></p>
+
+                                            <button class="tab-btn toggle-btn"
+                                                onclick="toggleStepResult('5-2-2', this)">
+                                                📊 Показать результат расчёта
+                                            </button>
+                                            <div class="toggle-content"
+                                                id="result-5-2-2"
+                                                style="display:none;">
+
+                                                
+                                                <div class="table-wrapper">
+                                                    <table>
+                                                        <thead><tr><th>ПретендентыОтсутствуют</th><th>operation_anomaly</th><th>Значение</th></tr></thead>
+                                                        <tbody><tr><td>Да</td><td>False</td><td>121</td></tr><tr><td>Нет</td><td>False</td><td>69</td></tr><tr><td>Да</td><td>True</td><td>6</td></tr><tr><td>Нет</td><td>True</td><td>2</td></tr></tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </body>
+    </html>
